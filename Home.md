@@ -1,9 +1,9 @@
 # Welcome to the postman-scripts wiki!
 
 ```javascript
-function sendRequest(req) {
+const sendRequest = (req) =>  {
     return new Promise((resolve, error) => {
-        pm.sendRequest(req, function(err,resp) {
+        pm.sendRequest(req, (err,resp) => {
             if(err) {
                 error(err)
             }else{
@@ -13,31 +13,37 @@ function sendRequest(req) {
     }) 
 }
 
-function wait(ms) {
+const wait = (ms) => {
     return new Promise((resolve) => {
         setTimeout(resolve, ms);
     })
 } 
 
-function waitFoever(){ 
-    console.debug('I am here for you...')
+const waitFoever =  () => { 
+    console.debug('I am here for you...',)
     setTimeout(waitFoever, 2147483647);
 }
-waitFoever();
 
 
-(async function() {
-    while(true) {
-        try{
-            const resp = (await sendRequest('http://www.yahoo.com'));
-            console.log('response =>', resp);
-        }catch(err) {
-            console.error("Error calling endpoint: ", err);
-        }finally {
-             await wait(60000);
-        }
-    }    
-})();
+const loop = (fn, interval) => {
+    waitFoever();
+    (async () => {
+        while(true) {
+            try{
+               await fn();
+            }catch(err) {
+                console.error("Error calling endpoint: ", err);
+            }finally {
+                await wait(interval);
+            }
+        }    
+    })();
+}
+
+loop(async () => {
+     const resp = (await sendRequest('https://postman-echo.com/get'));
+     console.log('response =>', resp);
+}, 60000);
 
 ```
 
