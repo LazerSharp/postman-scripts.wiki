@@ -1,6 +1,6 @@
 # Welcome to the postman-scripts wiki!
 
-```
+```javascript
 function sendRequest(req) {
     return new Promise((resolve, error) => {
         pm.sendRequest(req, function(err,resp) {
@@ -20,7 +20,7 @@ function wait(ms) {
 } 
 
 function waitFoever(){ 
-    console.debug('I am here for you...',)
+    console.debug('I am here for you...')
     setTimeout(waitFoever, 2147483647);
 }
 waitFoever();
